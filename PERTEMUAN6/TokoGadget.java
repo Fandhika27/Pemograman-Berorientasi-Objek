@@ -1,0 +1,66 @@
+package PERTEMUAN6;
+
+import java.util.Scanner;
+
+public class TokoGadget {
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+        String lanjutBeli = "y";
+        int totalSemuaBelanja = 0;
+
+        System.out.println("=== Selamat datang di Gadget Dunia ===");
+
+        System.out.print("Masukkan Nama Anda: ");
+        String namaInput = input.nextLine();
+        System.out.print("Masukkan Nomor HP Anda: ");
+        String noHPInput = input.nextLine();
+
+        Pelanggan pembeli = new Pelanggan(namaInput, noHPInput);
+
+        System.out.println("\nPilih Tipe Keanggotaan:");
+        System.out.println("1. Reguler (Non-Member)");
+        System.out.println("2. VIP Member (Diskon Rp 1.000.000 & Garansi 2 Tahun)");
+        System.out.print("Masukkan pilihan (1-2): ");
+        int tipe = input.nextInt();
+        input.nextLine();
+
+        if (tipe == 2) {
+            pembeli.setTipeMember("VIP Member");
+        } else {
+            pembeli.setTipeMember("Reguler");
+        }
+
+        while (lanjutBeli.equalsIgnoreCase("y")) {
+            System.out.println("\nPilih Gadget yang ingin dibeli:");
+            System.out.println("1. iPhone 17 Pro Max");
+            System.out.println("2. iPad Gen 10");
+            System.out.println("3. Macbook Pro 2024");
+            System.out.println("4. Apple Watch Series 10");
+            System.out.println("5. AirPods Pro 3");
+            System.out.print("Masukkan pilihan (1-5): ");
+            int pilihDevice = input.nextInt();
+
+            System.out.print("Pilih kapasitas (1. 1TB, 2. 512GB, 3. 256GB, 4. 128GB): ");
+            int pilihStorage = input.nextInt();
+
+            System.out.print("Masukkan jumlah Gadget yang ingin dibeli: ");
+            int jumlah = input.nextInt();
+            input.nextLine();
+
+            Gadget pesanan = new Gadget();
+            pesanan.eksekusiPesanan(pembeli, pilihDevice, jumlah, pilihStorage);
+
+            totalSemuaBelanja += pesanan.getTotalHarga();
+
+            System.out.print("Apakah Anda ingin membeli gadget lain? (y/n): ");
+            lanjutBeli = input.nextLine();
+        }
+
+        System.out.println("\n====================================");
+        System.out.println("TOTAL KESELURUHAN BELANJA: Rp " + totalSemuaBelanja);
+        System.out.println("====================================");
+        System.out.println("Terima kasih " + pembeli.getNamaPelanggan() + " (" + pembeli.getTipeMember() + ") telah berbelanja di Gadget Dunia!");
+
+        input.close();
+    }
+}
